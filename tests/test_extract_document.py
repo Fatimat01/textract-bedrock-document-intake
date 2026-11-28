@@ -545,6 +545,14 @@ def test_empty_list_items_are_dropped(extract_module: ModuleType):
     assert extract_module.conform(["", None, "Penicillin"], [""]) == ["Penicillin"]
 
 
+def test_stacked_mask_tags_are_reduced_to_one(extract_module: ModuleType):
+    answer = {"memberId": "SSN {US_SOCIAL_SECURITY_NUMBER}{US_SOCIAL_SECURITY_NUMBER}{SSN}"}
+
+    shaped = extract_module.conform(answer, {"memberId": ""})
+
+    assert shaped == {"memberId": "SSN {US_SOCIAL_SECURITY_NUMBER}"}
+
+
 def use_guardrail(module: ModuleType) -> None:
     """Turn on the guardrail settings, as Terraform sets them."""
     module.GUARDRAIL_ID = "gr-123"
@@ -613,8 +621,8 @@ def test_the_image_check_goes_through_the_guardrail(extract_module: ModuleType):
 
 def test_a_masked_value_stays_flagged(extract_module: ModuleType):
     masked = json.loads(json.dumps(ANSWER))
-    masked["insurance"]["memberId"] = "{US_SOCIAL_SECURITY_NUMBER}"
-    check = json.dumps({"insurance.memberId": "{US_SOCIAL_SECURITY_NUMBER}"})
+    masked["insurance"]["memberId"] = "{SSN}"
+    check = json.dumps({"insurance.memberId": "{SSN}"})
     queue = use_fakes(extract_module, answer=json.dumps(masked), image_check_answer=check)
 
     extract_module.handler(sqs_event(KEY), None)
@@ -622,7 +630,7 @@ def test_a_masked_value_stays_flagged(extract_module: ModuleType):
     message = saved(extract_module, queue)
     assert message["status"] == "needs_review"
     assert message["flaggedFields"] == ["insurance.memberId"]
-    assert message["summary"]["memberId"] == "{US_SOCIAL_SECURITY_NUMBER}"
+    assert message["summary"]["memberId"] == "{SSN}"
 
 
 def test_a_blocked_image_check_leaves_the_fields_flagged(extract_module: ModuleType):

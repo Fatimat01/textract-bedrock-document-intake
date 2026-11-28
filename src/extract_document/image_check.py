@@ -12,7 +12,7 @@ fields. Its answer is a second reading:
 Only flagged documents get this pass, so most documents cost one text-only
 model call.
 
-Values the guardrail masked, such as {US_SOCIAL_SECURITY_NUMBER}, always stay
+Values the guardrail masked, such as {SSN}, always stay
 flagged: a masked value can't be confirmed, and staff need to ask for the real
 value.
 """
@@ -29,8 +29,10 @@ MAX_PDF_BYTES = int(4.5 * 1024 * 1024)
 
 IMAGE_FORMATS = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png"}
 
-# How the guardrail marks a masked value, such as {US_SOCIAL_SECURITY_NUMBER}.
+# How the guardrail marks a masked value, such as {SSN}.
 MASKED_VALUE = re.compile(r"\{[A-Z0-9_]+\}")
+# Two filters matching the same text leave tags side by side: {A}{A}{B}.
+STACKED_MASKS = re.compile(r"(\{[A-Z0-9_]+\})(?:\{[A-Z0-9_]+\})+")
 
 
 def content_block(key: str, document_bytes: bytes) -> dict | None:
@@ -87,6 +89,18 @@ def check_prompt_parts(
     return intro, fields, outro
 
 
+def collapse_masks(value: str) -> str:
+    """Replace side-by-side mask tags with the first one.
+
+    Args:
+        value: A value from the model's answer.
+
+    Returns:
+        The value with each run of tags reduced to one, e.g. {A}{A}{B} to {A}.
+    """
+    return STACKED_MASKS.sub(r"\1", value)
+
+
 def is_masked(value: str) -> bool:
     """Check whether the guardrail masked part of a value.
 
@@ -94,7 +108,7 @@ def is_masked(value: str) -> bool:
         value: An extracted value.
 
     Returns:
-        True if the value holds a mask such as {US_SOCIAL_SECURITY_NUMBER}.
+        True if the value holds a mask such as {SSN}.
     """
     return bool(MASKED_VALUE.search(value))
 
@@ -141,4 +155,9 @@ def parse_reading(text: str) -> dict:
         answer = json.loads(text[start : end + 1])
     except json.JSONDecodeError:
         return {}
-    return answer if isinstance(answer, dict) else {}
+    if not isinstance(answer, dict):
+        return {}
+    return {
+        name: collapse_masks(value) if isinstance(value, str) else value
+        for name, value in answer.items()
+    }

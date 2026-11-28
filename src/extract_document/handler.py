@@ -481,6 +481,7 @@ def conform(value: object, shape: object) -> object:
     Keeps only the fields the document type defines, fills in any that are
     missing, and makes every value a string, a list or a nested object as
     defined. Every saved record for a document type then has the same layout.
+    Stacked mask tags, such as {A}{A}{B}, are reduced to one.
 
     Args:
         value: Part of the model's answer.
@@ -500,7 +501,7 @@ def conform(value: object, shape: object) -> object:
         return [item for item in shaped if item != ""]
     if value is None or isinstance(value, dict | list):
         return ""
-    return str(value)
+    return image_check.collapse_masks(str(value))
 
 
 def summary_of(extracted: dict, summary_fields: dict[str, str]) -> dict[str, str]:

@@ -16,7 +16,7 @@
   },
   "insurance": {
     "insuranceProvider": "Lone Star Health Plan",
-    "memberId": "SSN {US_SOCIAL_SECURITY_NUMBER}",
+    "memberId": "SSN {SSN}",
     "groupNumber": "GRP-20571",
     "policyHolderName": "Dana Ellison",
     "relationshipToPatient": "Self"

@@ -1,11 +1,12 @@
 # Bedrock Guardrail on the extraction call.
 #   - Prompt attack filter on the document text (input only). Text on an
 #     uploaded form is untrusted, e.g. "ignore previous instructions".
-#   - SSN, card and bank account numbers masked on input and output.
-#     None of the forms ask for them, so they never reach the model or DynamoDB.
-#   - Regex backstop for anything shaped like an SSN (123-45-6789). The built-in
-#     detector skips numbers that aren't valid SSNs (e.g. 9xx area), but patients
-#     still write them. Pattern match is predictable.
+#   - Card and bank account numbers masked on input and output (built-in detectors).
+#   - SSNs masked by a regex only: anything shaped like 123-45-6789, valid or not.
+#     The built-in SSN detector skips invalid numbers (e.g. 9xx area), and when it
+#     does match it overlaps the regex and stacks tags ({US_SOCIAL_SECURITY_NUMBER}
+#     twice plus {SSN}). One rule per pattern = one tag.
+#   None of the forms ask for these, so they never reach the model or DynamoDB.
 # Blocked messages are a fixed marker; extract_document treats it as a failed doc.
 
 resource "aws_bedrock_guardrail" "extraction" {
@@ -24,7 +25,7 @@ resource "aws_bedrock_guardrail" "extraction" {
 
   sensitive_information_policy_config {
     dynamic "pii_entities_config" {
-      for_each = ["US_SOCIAL_SECURITY_NUMBER", "CREDIT_DEBIT_CARD_NUMBER", "US_BANK_ACCOUNT_NUMBER"]
+      for_each = ["CREDIT_DEBIT_CARD_NUMBER", "US_BANK_ACCOUNT_NUMBER"]
 
       content {
         type           = pii_entities_config.value

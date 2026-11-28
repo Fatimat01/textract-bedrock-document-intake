@@ -35,8 +35,8 @@ def test_the_prompt_lists_only_the_flagged_fields_with_their_first_reading():
 
 
 def test_a_masked_value_is_never_confirmed():
-    extracted = {"insurance": {"memberId": "SSN {US_SOCIAL_SECURITY_NUMBER}"}}
-    second = {"insurance.memberId": "SSN {US_SOCIAL_SECURITY_NUMBER}"}
+    extracted = {"insurance": {"memberId": "SSN {SSN}"}}
+    second = {"insurance.memberId": "SSN {SSN}"}
 
     flagged, _ = image_check.compare_readings(["insurance.memberId"], extracted, second)
 
@@ -63,3 +63,17 @@ def test_an_answer_without_json_reads_as_empty():
     assert image_check.parse_reading("I can't see that field.") == {}
     assert image_check.parse_reading('["not", "an", "object"]') == {}
     assert image_check.parse_reading('```json\n{"a": "1"}\n```') == {"a": "1"}
+
+
+def test_collapse_masks_reduces_stacked_tags():
+    value = "SSN {US_SOCIAL_SECURITY_NUMBER}{US_SOCIAL_SECURITY_NUMBER}{SSN}"
+    assert image_check.collapse_masks(value) == "SSN {US_SOCIAL_SECURITY_NUMBER}"
+
+
+def test_collapse_masks_leaves_single_tags():
+    assert image_check.collapse_masks("{SSN} and {SSN}") == "{SSN} and {SSN}"
+
+
+def test_parse_reading_collapses_stacked_tags():
+    reading = image_check.parse_reading('{"insurance.memberId": "{SSN}{SSN}"}')
+    assert reading == {"insurance.memberId": "{SSN}"}
