@@ -1,0 +1,32 @@
+{
+  "payer": {
+    "payerName": "Prairie Mutual Insurance",
+    "planName": "Essential Care",
+    "planType": "HMO"
+  },
+  "member": {
+    "memberName": "Thomas Whitaker",
+    "memberId": "PMI-7730215",
+    "groupNumber": "40118",
+    "effectiveDate": "07/01/2025",
+    "dependents": [
+      "Grace Whitaker"
+    ]
+  },
+  "pharmacy": {
+    "rxBin": "004336",
+    "rxPcn": "PMIRX",
+    "rxGroup": "PM40118"
+  },
+  "copays": {
+    "primaryCare": "$20",
+    "specialist": "$40",
+    "urgentCare": "$60",
+    "emergencyRoom": "$300"
+  },
+  "contacts": {
+    "memberServicesPhone": "",
+    "providerServicesPhone": "",
+    "claimsAddress": ""
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Patient intake form",
+  "referencePrefix": "PI",
+  "description": "a patient intake or registration form from a medical or dental office",
+  "role": "You are a front-desk coordinator at a medical clinic. You enter new patient intake forms into the practice management system.",
+  "action": "Read the intake form and copy the patient, contact, insurance, emergency contact and visit details into the JSON object below.",
+  "rules": [
+    "Write dates as MM/DD/YYYY.",
+    "For reasonForVisit, copy the patient's own words.",
+    "For yes or no questions, use \"Yes\" or \"No\" as marked, or leave the field empty if neither is marked.",
+    "Do not copy signatures. For signedByPatient, use \"Yes\" if the signature line is signed, otherwise \"No\"."
+  ],
+  "summaryFields": {
+    "patientFirstName": "patient.firstName",
+    "patientLastName": "patient.lastName",
+    "dateOfBirth": "patient.dateOfBirth",
+    "phone": "contact.phone",
+    "insuranceProvider": "insurance.insuranceProvider",
+    "memberId": "insurance.memberId",
+    "reasonForVisit": "visit.reasonForVisit"
+  },
+  "verifyFields": [
+    "patient.firstName",
+    "patient.lastName",
+    "patient.dateOfBirth",
+    "contact.zipCode",
+    "contact.phone",
+    "contact.email",
+    "insurance.memberId",
+    "insurance.groupNumber",
+    "emergencyContact.phone",
+    "consent.dateSigned"
+  ],
+  "fields": {
+    "patient": {
+      "firstName": "",
+      "lastName": "",
+      "dateOfBirth": "",
+      "sex": "",
+      "preferredLanguage": ""
+    },
+    "contact": {
+      "address": "",
+      "city": "",
+      "state": "",
+      "zipCode": "",
+      "phone": "",
+      "email": ""
+    },
+    "insurance": {
+      "insuranceProvider": "",
+      "memberId": "",
+      "groupNumber": "",
+      "policyHolderName": "",
+      "relationshipToPatient": ""
+    },
+    "emergencyContact": {
+      "name": "",
+      "relationship": "",
+      "phone": ""
+    },
+    "visit": {
+      "reasonForVisit": "",
+      "currentMedications": [
+        ""
+      ],
+      "allergies": [
+        ""
+      ],
+      "firstVisit": "",
+      "referredBy": ""
+    },
+    "consent": {
+      "signedByPatient": "",
+      "dateSigned": ""
+    }
+  }
+}

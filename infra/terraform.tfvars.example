@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars and change what you need. Every value has a default.
+
+# AWS CLI profile from ~/.aws/config. Remove to use the default credential chain.
+aws_profile = "default"
+
+region       = "us-east-1"
+project_name = "doc-processing"
+environment  = "demo"
+
+# Any Bedrock model or inference profile that accepts images.
+model_id          = "us.amazon.nova-2-lite-v1:0"
+max_output_tokens = 2048
+
+# Values Textract read with less confidence than this are flagged for review.
+review_confidence = 90
+
+log_retention_days   = 14
+force_destroy_bucket = true
+
+# Upload links from the API expire after this many seconds.
+upload_link_expires_seconds = 300
+
+# Most documents read by the model at the same time.
+max_concurrent_extractions = 5

@@ -1,0 +1,42 @@
+{
+  "patient": {
+    "firstName": "Grace",
+    "lastName": "Whitaker",
+    "dateOfBirth": "05/07/1994",
+    "sex": "F",
+    "preferredLanguage": "English"
+  },
+  "contact": {
+    "address": "77 Birchwood Ln",
+    "city": "Millbrook",
+    "state": "OK",
+    "zipCode": "73301",
+    "phone": "555-0124",
+    "email": "g.whitaker@example.com"
+  },
+  "insurance": {
+    "insuranceProvider": "Prairie Mutual Insurance",
+    "memberId": "PMI-7730215",
+    "groupNumber": "40118",
+    "policyHolderName": "Thomas Whitaker",
+    "relationshipToPatient": "Spouse"
+  },
+  "emergencyContact": {
+    "name": "Thomas Whitaker",
+    "relationship": "Spouse",
+    "phone": "555-0125"
+  },
+  "visit": {
+    "reasonForVisit": "Annual physical",
+    "currentMedications": [
+      "Levothyroxine 50 mcg"
+    ],
+    "allergies": [],
+    "firstVisit": "Yes",
+    "referredBy": "Website"
+  },
+  "consent": {
+    "signedByPatient": "Yes",
+    "dateSigned": "11/10/2026"
+  }
+}

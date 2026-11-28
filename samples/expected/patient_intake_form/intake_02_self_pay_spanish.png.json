@@ -1,0 +1,40 @@
+{
+  "patient": {
+    "firstName": "Luis",
+    "lastName": "Batista",
+    "dateOfBirth": "01/30/1972",
+    "sex": "M",
+    "preferredLanguage": "Spanish"
+  },
+  "contact": {
+    "address": "318 Mesa Verde Dr",
+    "city": "Brookhaven",
+    "state": "NM",
+    "zipCode": "87420",
+    "phone": "555-0151",
+    "email": ""
+  },
+  "insurance": {
+    "insuranceProvider": "",
+    "memberId": "",
+    "groupNumber": "",
+    "policyHolderName": "",
+    "relationshipToPatient": ""
+  },
+  "emergencyContact": {
+    "name": "Carmen Batista",
+    "relationship": "Daughter",
+    "phone": "555-0158"
+  },
+  "visit": {
+    "reasonForVisit": "Cough and fever since Monday",
+    "currentMedications": [],
+    "allergies": [],
+    "firstVisit": "No",
+    "referredBy": ""
+  },
+  "consent": {
+    "signedByPatient": "Yes",
+    "dateSigned": "11/05/2026"
+  }
+}

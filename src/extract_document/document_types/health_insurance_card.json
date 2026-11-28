@@ -1,0 +1,64 @@
+{
+  "name": "Health insurance card",
+  "referencePrefix": "IC",
+  "description": "a health insurance member ID card (front, back, or both sides)",
+  "role": "You are an insurance verification specialist at a medical clinic. You enter patients' insurance card details into the practice management system.",
+  "action": "Read the insurance card and copy the payer, member, pharmacy, copay and contact details into the JSON object below.",
+  "rules": [
+    "planName is the plan's name, such as \"Silver Choice\". planType is the network type only, such as PPO, HMO, EPO or POS.",
+    "Write dates as MM/DD/YYYY.",
+    "Copy member ID, group number and pharmacy numbers exactly, character by character.",
+    "Copy copays as printed, including the dollar sign, such as \"$25\".",
+    "For dependents, list every dependent name printed on the card."
+  ],
+  "summaryFields": {
+    "memberName": "member.memberName",
+    "memberId": "member.memberId",
+    "groupNumber": "member.groupNumber",
+    "payerName": "payer.payerName",
+    "planType": "payer.planType"
+  },
+  "verifyFields": [
+    "member.memberName",
+    "member.memberId",
+    "member.groupNumber",
+    "member.effectiveDate",
+    "pharmacy.rxBin",
+    "pharmacy.rxPcn",
+    "pharmacy.rxGroup",
+    "contacts.memberServicesPhone",
+    "contacts.providerServicesPhone"
+  ],
+  "fields": {
+    "payer": {
+      "payerName": "",
+      "planName": "",
+      "planType": ""
+    },
+    "member": {
+      "memberName": "",
+      "memberId": "",
+      "groupNumber": "",
+      "effectiveDate": "",
+      "dependents": [
+        ""
+      ]
+    },
+    "pharmacy": {
+      "rxBin": "",
+      "rxPcn": "",
+      "rxGroup": ""
+    },
+    "copays": {
+      "primaryCare": "",
+      "specialist": "",
+      "urgentCare": "",
+      "emergencyRoom": ""
+    },
+    "contacts": {
+      "memberServicesPhone": "",
+      "providerServicesPhone": "",
+      "claimsAddress": ""
+    }
+  }
+}

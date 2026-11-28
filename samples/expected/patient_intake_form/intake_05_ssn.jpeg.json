@@ -1,0 +1,42 @@
+{
+  "patient": {
+    "firstName": "Dana",
+    "lastName": "Ellison",
+    "dateOfBirth": "02/11/1979",
+    "sex": "F",
+    "preferredLanguage": "English"
+  },
+  "contact": {
+    "address": "410 Cedar Ridge Rd",
+    "city": "Cedar Falls",
+    "state": "TX",
+    "zipCode": "76543",
+    "phone": "555-0146",
+    "email": "dana.ellison@example.com"
+  },
+  "insurance": {
+    "insuranceProvider": "Lone Star Health Plan",
+    "memberId": "SSN {US_SOCIAL_SECURITY_NUMBER}",
+    "groupNumber": "GRP-20571",
+    "policyHolderName": "Dana Ellison",
+    "relationshipToPatient": "Self"
+  },
+  "emergencyContact": {
+    "name": "Chris Ellison",
+    "relationship": "Brother",
+    "phone": "555-0147"
+  },
+  "visit": {
+    "reasonForVisit": "Follow-up for blood pressure",
+    "currentMedications": [
+      "Amlodipine 5 mg"
+    ],
+    "allergies": [],
+    "firstVisit": "No",
+    "referredBy": ""
+  },
+  "consent": {
+    "signedByPatient": "Yes",
+    "dateSigned": "11/20/2026"
+  }
+}

@@ -1,0 +1,19 @@
+Amazon Textract read the text below from $description.
+$action
+
+In the form fields, [X] is a checked box and [ ] is an empty box.
+
+<document>
+$document_text
+</document>
+
+Rules:
+- Use only the text above. Copy each value exactly as Textract read it.
+- Do not guess or add values that are not in the text.
+- Leave a field as an empty string, or a list as empty, if the text has no value for it.
+- Translate any text that is not in English to English.
+$rules
+- If the text is not from $description, return only an empty JSON object: {}
+
+Return only the JSON object below, filled in, with no other text and no code fences:
+$fields

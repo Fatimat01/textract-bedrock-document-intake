@@ -1,0 +1,45 @@
+{
+  "patient": {
+    "firstName": "Priya",
+    "lastName": "Raman",
+    "dateOfBirth": "08/19/1986",
+    "sex": "F",
+    "preferredLanguage": "English"
+  },
+  "contact": {
+    "address": "2250 Larkspur Ave Apt 4B",
+    "city": "Cedar Falls",
+    "state": "TX",
+    "zipCode": "76543",
+    "phone": "555-0119",
+    "email": "priya.raman@example.com"
+  },
+  "insurance": {
+    "insuranceProvider": "Lone Star Health Plan",
+    "memberId": "LSH448120937",
+    "groupNumber": "GRP-20571",
+    "policyHolderName": "Priya Raman",
+    "relationshipToPatient": "Self"
+  },
+  "emergencyContact": {
+    "name": "Arjun Raman",
+    "relationship": "Spouse",
+    "phone": "555-0177"
+  },
+  "visit": {
+    "reasonForVisit": "Lower back pain for two weeks",
+    "currentMedications": [
+      "Lisinopril 10 mg",
+      "Vitamin D"
+    ],
+    "allergies": [
+      "Penicillin"
+    ],
+    "firstVisit": "Yes",
+    "referredBy": "Dr. Helen Ortiz"
+  },
+  "consent": {
+    "signedByPatient": "Yes",
+    "dateSigned": "11/03/2026"
+  }
+}

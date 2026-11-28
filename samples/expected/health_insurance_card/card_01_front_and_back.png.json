@@ -1,0 +1,33 @@
+{
+  "payer": {
+    "payerName": "Lone Star Health Plan",
+    "planName": "Silver Choice",
+    "planType": "PPO"
+  },
+  "member": {
+    "memberName": "Priya Raman",
+    "memberId": "LSH448120937",
+    "groupNumber": "GRP-20571",
+    "effectiveDate": "01/01/2026",
+    "dependents": [
+      "Arjun Raman",
+      "Maya Raman"
+    ]
+  },
+  "pharmacy": {
+    "rxBin": "610279",
+    "rxPcn": "LSHRX",
+    "rxGroup": "LSH20571"
+  },
+  "copays": {
+    "primaryCare": "$25",
+    "specialist": "$50",
+    "urgentCare": "$75",
+    "emergencyRoom": "$250"
+  },
+  "contacts": {
+    "memberServicesPhone": "800-555-0142",
+    "providerServicesPhone": "800-555-0143",
+    "claimsAddress": "PO Box 4410, Cedar Falls, TX 76543"
+  }
+}
